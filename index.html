@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M.5 Schedule</title>
+    <!-- App Logo / Favicon & Add to Home Screen Icons -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%231d4ed8'/%3E%3Cstop offset='100%25' stop-color='%23dc2626'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='9' stroke-linecap='round' stroke-linejoin='round' transform='translate(42, 42) scale(4)'%3E%3Cpath d='M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5'/%3E%3Cpath d='M16 2v4'/%3E%3Cpath d='M8 2v4'/%3E%3Cpath d='M3 10h5'/%3E%3Cpath d='M17.5 17.5 16 16.3V14'/%3E%3Ccircle cx='16' cy='16' r='6'/%3E%3C/g%3E%3C/svg%3E">
+    <!-- สร้างโลโก้ PNG อัตโนมัติสำหรับ iOS Home Screen โดยไม่ต้องเพิ่มไฟล์รูปแยก -->
+    <link id="apple-touch-icon-link" rel="apple-touch-icon" sizes="180x180" href="">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="M.5 Schedule">
+    <meta name="theme-color" content="#1d4ed8">
+    <script>
+        (function() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 180;
+            canvas.height = 180;
+            const ctx = canvas.getContext('2d');
+
+            // พื้นหลังไล่สีน้ำเงิน-แดง
+            const grad = ctx.createLinearGradient(0, 0, 180, 180);
+            grad.addColorStop(0, '#1d4ed8');
+            grad.addColorStop(1, '#dc2626');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 180, 180);
+
+            // ข้อความ M.5
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 64px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('M.5', 90, 78);
+
+            // ข้อความรอง SCHEDULE
+            ctx.font = 'bold 20px sans-serif';
+            ctx.fillStyle = 'rgba(255,255,255,0.9)';
+            ctx.fillText('SCHEDULE', 90, 130);
+
+            const link = document.getElementById('apple-touch-icon-link');
+            if (link) link.href = canvas.toDataURL('image/png');
+        })();
+    </script>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Kanit & Sarabun for Thai readability -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Kanit', 'Sarabun', sans-serif;
+            background-color: #f8fafc;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        /* Dark mode styles */
+        body.dark-mode {
+            background-color: #0f172a;
+            color: #f1f5f9;
+        }
+        body.dark-mode header,
+        body.dark-mode footer,
+        body.dark-mode .bg-white {
+            background-color: #1e293b !important;
+            border-color: #334155 !important;
+            color: #f1f5f9;
+        }
+        body.dark-mode .glass-card {
+            background: rgba(30, 41, 59, 0.9);
+            border-color: rgba(51, 65, 85, 0.8);
+        }
+        body.dark-mode .text-slate-900 { color: #f8fafc !important; }
+        body.dark-mode .text-slate-800 { color: #e2e8f0 !important; }
+        body.dark-mode .text-slate-700 { color: #cbd5e1 !important; }
+        body.dark-mode .text-slate-600 { color: #94a3b8 !important; }
+        body.dark-mode .bg-slate-50,
+        body.dark-mode .bg-slate-100 {
+            background-color: #0f172a !important;
+            border-color: #334155 !important;
+        }
+        body.dark-mode .bg-slate-200\/70 { background-color: #334155 !important; }
+        body.dark-mode .border-slate-100,
+        body.dark-mode .border-slate-200 { border-color: #334155 !important; }
+        body.dark-mode thead tr { background-color: #0f172a !important; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        .live-pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .4; }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo & Title -->
+                <div class="flex items-center gap-3">
+                    <div class="bg-gradient-to-br from-blue-700 to-red-600 text-white p-2 rounded-xl shadow-md shadow-blue-200">
+                        <i data-lucide="calendar-clock" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">M.5 Schedule</h1>
+                        <p class="text-xs text-slate-500 hidden sm:block">รร.เฉลิมพระเกียรติสมเด็จพระศรีนครินทร์ ยะลา • ภาคเรียนที่ 2/2569</p>
+                    </div>
+                </div>
+
+                <!-- Live Clock & Simulator Toggle -->
+                <div class="flex items-center gap-3">
+                    <div class="hidden md:flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-full border border-slate-200">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 live-pulse" id="live-indicator"></span>
+                        <span class="text-sm font-medium text-slate-700" id="header-clock">--:--:--</span>
+                        <span class="text-xs text-slate-500 border-l border-slate-300 pl-2" id="header-day">กำลังโหลด...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </header>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-sm overflow-hidden transform transition-all">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="settings" class="w-5 h-5 text-blue-600"></i>
+                    <h3 class="text-lg font-bold text-slate-900">เมนูตั้งค่า</h3>
+                </div>
+                <button onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg hover:bg-slate-100 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-5">
+                <!-- Pinned Room -->
+                <div>
+                    <label for="setting-pinned-room" class="block text-sm font-semibold text-slate-800 mb-1.5">ปักหมุดห้องเรียนประจำ</label>
+                    <p class="text-xs text-slate-500 mb-2">แสดงห้องที่เลือกไว้เป็นอันดับแรกเสมอ</p>
+                    <select id="setting-pinned-room" onchange="saveSettings()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <option value="">ไม่ปักหมุด (เรียงตามปกติ)</option>
+                        <option value="5/1">ม.5/1</option>
+                        <option value="5/2">ม.5/2</option>
+                        <option value="5/3">ม.5/3</option>
+                        <option value="5/4">ม.5/4</option>
+                        <option value="5/5">ม.5/5</option>
+                        <option value="5/6">ม.5/6</option>
+                    </select>
+                </div>
+
+                <!-- Dark Mode Toggle -->
+                <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                    <div>
+                        <div class="text-sm font-semibold text-slate-800">โหมดมืด (Dark Mode)</div>
+                        <div class="text-xs text-slate-500">ปรับสีหน้าจอให้สบายตาในที่แสงน้อย</div>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="setting-dark-mode" onchange="saveSettings()" class="sr-only peer">
+                        <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                    </label>
+                </div>
+
+                <!-- Compact View Toggle -->
+                <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                    <div>
+                        <div class="text-sm font-semibold text-slate-800">มุมมองแบบย่อ</div>
+                        <div class="text-xs text-slate-500">ลดขนาดการ์ดเพื่อดูได้หลายห้องพร้อมกัน</div>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="setting-compact-view" onchange="saveSettings()" class="sr-only peer">
+                        <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                    </label>
+                </div>
+            </div>
+            <div class="px-5 py-3 bg-slate-50 border-t border-slate-100 flex justify-end">
+                <button onclick="closeSettingsModal()" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-xl transition-colors">
+                    เสร็จสิ้น
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- Current Period Banner -->
+        <div class="bg-gradient-to-r from-blue-800 via-blue-700 to-red-600 rounded-2xl p-5 sm:p-6 text-white shadow-lg shadow-blue-100 relative overflow-hidden">
+            <div class="absolute right-0 top-0 -mt-4 -mr-4 w-32 h-32 bg-red-300 opacity-20 rounded-full blur-2xl"></div>
+            <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <div class="flex items-center gap-2 text-blue-100 text-sm mb-1">
+                        <i data-lucide="clock" class="w-4 h-4"></i>
+                        <span id="status-subtitle">กำลังตรวจสอบคาบเรียนปัจจุบัน...</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-bold" id="current-period-title">คาบเรียนที่ --</h2>
+                    <p class="text-blue-100 text-sm mt-1" id="current-period-time">เวลา --:-- น. - --:-- น.</p>
+                </div>
+                <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-xl p-3 sm:p-4 text-center min-w-[140px]">
+                    <div class="text-xs text-red-100 mb-0.5" id="countdown-label">เหลือเวลาในคาบ</div>
+                    <div class="text-2xl font-bold tracking-wider" id="countdown-timer">--:--</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- View Switcher & Filters -->
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <!-- Tabs -->
+            <div class="bg-slate-200/70 p-1 rounded-xl flex items-center w-full sm:w-auto">
+                <button onclick="switchView('live')" id="tab-live" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-white text-blue-700 shadow-sm transition-all border-b-2 border-red-500">
+                    <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                    ตอนนี้เรียนอะไร
+                </button>
+                <button onclick="switchView('table')" id="tab-table" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all">
+                    <i data-lucide="table" class="w-4 h-4"></i>
+                    ตารางเรียนทั้งหมด
+                </button>
+            </div>
+        </div>
+
+        <!-- VIEW 1: LIVE GRID (ตอนนี้แต่ละห้องเรียนอะไร) -->
+        <div id="view-live" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <!-- Cards will be injected by JavaScript -->
+        </div>
+
+        <!-- VIEW 2: FULL TABLE (ตารางเรียนรายห้อง) -->
+        <div id="view-table" class="hidden space-y-4">
+            <div class="flex flex-wrap items-center gap-2 bg-white p-2 rounded-xl border border-slate-200">
+                <span class="text-xs font-medium text-slate-500 px-2">เลือกห้อง:</span>
+                <div id="room-selector-buttons" class="flex flex-wrap gap-1.5">
+                    <!-- Buttons injected by JS -->
+                </div>
+            </div>
+            
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse table-fixed min-w-[1100px]">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs uppercase tracking-wider">
+                                <th class="p-3.5 font-semibold w-28 border-r border-slate-200">วัน / คาบ</th>
+                                <!-- Period headers injected by JS -->
+                            </tr>
+                        </thead>
+                        <tbody id="full-schedule-body" class="divide-y divide-slate-200 text-sm">
+                            <!-- Rows injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-slate-500">
+            <p>© 2026 M.5 Schedule • โรงเรียนเฉลิมพระเกียรติสมเด็จพระศรีนครินทร์ ยะลา (ภาคเรียนที่ 2/2569)</p>
+        </div>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        // ==========================================
+        // 1. CONFIGURATION & REAL SCHEDULE DATA
+        // ==========================================
+        const DAYS_TH = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
+        
+        // Period timings (Matches school timetable: 08:30 - 16:35)
+        const PERIODS = [
+            { id: 1, name: 'คาบ 1', start: '08:30', end: '09:20', startMin: 510, endMin: 560 },
+            { id: 2, name: 'คาบ 2', start: '09:20', end: '10:10', startMin: 560, endMin: 610 },
+            { id: 3, name: 'คาบ 3', start: '10:10', end: '11:00', startMin: 610, endMin: 660 },
+            { id: 4, name: 'คาบ 4', start: '11:00', end: '11:50', startMin: 660, endMin: 710 },
+            { id: 5, name: 'พักเที่ยง', start: '11:50', end: '13:15', startMin: 710, endMin: 795, isBreak: true, breakLabel: 'พักเที่ยง' },
+            { id: 6, name: 'คาบ 6', start: '13:15', end: '14:05', startMin: 795, endMin: 845 },
+            { id: 7, name: 'คาบ 7', start: '14:05', end: '14:55', startMin: 845, endMin: 895 },
+            { id: 8, name: 'คาบ 8', start: '14:55', end: '15:45', startMin: 895, endMin: 945 },
+            { id: 9, name: 'คาบ 9', start: '15:45', end: '16:35', startMin: 945, endMin: 995 },
+        ];
+
+        // Helper to detect subject tag from code or name
+        function getSubjectTag(code, name) {
+            if (!code && !name) return 'อื่นๆ';
+            if (name === 'โฮมรูม' || name.includes('แนะแนว') || name.includes('กิจกรรม') || name.includes('จริยธรรม') || name.includes('ศาสนา') || name.includes('นศท')) return 'กิจกรรม';
+            if (code.startsWith('ว')) return 'วิทย์';
+            if (code.startsWith('ค')) return 'คณิต';
+            if (code.startsWith('อ')) return 'อังกฤษ';
+            if (code.startsWith('ท')) return 'ไทย';
+            if (code.startsWith('ส')) return 'สังคม';
+            if (code.startsWith('พ')) return 'พละ';
+            if (code.startsWith('ศ')) return 'ศิลปะ';
+            if (code.startsWith('ง')) return 'การงาน';
+            if (code.startsWith('จ') || code.startsWith('ม')) return 'ภาษา';
+            if (code.startsWith('I')) return 'IS';
+            return 'อื่นๆ';
+        }
+
+        // Mapping subject codes to readable Thai subject names
+        const SUBJECT_NAMES = {
+            // วิทยาศาสตร์และเทคโนโลยี
+            'ว32102': 'ฟิสิกส์พื้นฐาน',
+            'ว32202': 'ฟิสิกส์',
+            'ว32222': 'เคมี',
+            'ว32224': 'เคมี',
+            'ว32242': 'ชีววิทยา',
+            'ว32244': 'ชีววิทยา',
+            'ว31204': 'ฟิสิกส์',
+            'ว33222': 'เคมี',
+            'ว30257': 'คอมพิวเตอร์',
+            // คณิตศาสตร์
+            'ค32102': 'คณิตศาสตร์พื้นฐาน',
+            'ค32202': 'คณิตศาสตร์เพิ่มเติม',
+            'ค32204': 'คณิตศาสตร์เพิ่มเติม',
+            // ภาษาอังกฤษ
+            'อ32102': 'ภาษาอังกฤษพื้นฐาน',
+            'อ32202': 'ภาษาอังกฤษเพิ่มเติม',
+            'อ32204': 'ภาษาอังกฤษเพิ่มเติม',
+            'อ32206': 'ภาษาอังกฤษเพิ่มเติม',
+            // ภาษาไทย
+            'ท32102': 'ภาษาไทยพื้นฐาน',
+            'ท30208': 'ภาษาไทยเพิ่มเติม',
+            // สังคมศึกษาฯ
+            'ส32103': 'ประวัติศาสตร์สากล',
+            'ส30244': 'หน้าที่พลเมือง',
+            'ส30204': 'สังคมศึกษาเพิ่มเติม',
+            // สุขศึกษาและพลศึกษา
+            'พ32102': 'สุขศึกษา/พลศึกษา',
+            // ศิลปะ
+            'ศ32102': 'ศิลปะ',
+            'ศ30202': 'ศิลปะเพิ่มเติม',
+            // การงานอาชีพ
+            'ง32102': 'การงานอาชีพ',
+            'ง32204': 'การงานอาชีพเพิ่มเติม',
+            'ง30214': 'การงานอาชีพเพิ่มเติม',
+            // ภาษาต่างประเทศอื่น ๆ
+            'จ30202': 'ภาษาจีน',
+            'จ30203': 'ภาษาจีน',
+            'ม30202': 'ภาษามลายู',
+            'ม30204': 'ภาษามลายู',
+            // การศึกษาค้นคว้าด้วยตนเอง
+            'I30202': 'IS',
+            // กิจกรรม
+            'แนะแนว5': 'แนะแนว'
+        };
+
+        // Helper to create subject entry cleanly (showing only Thai name)
+        const s = (code, teacher = '-', room = '-') => {
+            if (!code || code === '-') return null;
+            let name = SUBJECT_NAMES[code] || code; // Display Thai subject name instead of code
+            if (code === 'ว32102') {
+                if (teacher === 'ครูอานีซ๊ะ') name = 'ฟิสิกส์พื้นฐาน';
+                else if (teacher === 'ครูอานีซะห์') name = 'เคมี';
+            }
+            if (teacher === 'ครูมาลีกี') {
+                name = 'คณิตศาสตร์';
+            }
+            if (teacher === 'ครูนพนริน') {
+                name = 'ภาษาอังกฤษเพื่อการนำเสนอ';
+            }
+            return {
+                name: name,
+                code: code,
+                teacher: teacher || '-',
+                room: room || '-',
+                tag: getSubjectTag(code, code)
+            };
+        };
+
+        // Room Metadata (Exact classes M.5/1 - M.5/6)
+        const ROOMS = [
+            { id: '5/1', name: 'ม.5/1', plan: 'ห้อง 1', homeRoom: 'ตามตาราง', color: 'indigo' },
+            { id: '5/2', name: 'ม.5/2', plan: 'ห้อง 2', homeRoom: 'ตามตาราง', color: 'blue' },
+            { id: '5/3', name: 'ม.5/3', plan: 'ห้อง 3', homeRoom: 'ตามตาราง', color: 'cyan' },
+            { id: '5/4', name: 'ม.5/4', plan: 'ห้อง 4', homeRoom: 'ตามตาราง', color: 'emerald' },
+            { id: '5/5', name: 'ม.5/5', plan: 'ห้อง 5', homeRoom: 'ตามตาราง', color: 'amber' },
+            { id: '5/6', name: 'ม.5/6', plan: 'ห้อง 6', homeRoom: 'ตามตาราง', color: 'rose' },
+        ];
+
+        // REAL SCHEDULE DATA FROM IMAGES (Semester 2/2569)
+        // Keys: day (1=Mon .. 5=Fri), period (1,2,3,4, 6,7,8,9)
+        const SCHEDULES = {
+            '5/1': {
+                1: {
+                    1: s('โฮมรูม', 'ครูที่ปรึกษา', 'ประจำห้อง'),
+                    2: s('ว32242', 'ครูวิไลลักษ', '124'),
+                    3: s('ว32242', 'ครูวิไลลักษ', '124'),
+                    4: s('อ32202', 'ครูนกีบะห์', '423'),
+                    6: s('ว32102', 'ครูอานีซะห์', '123'),
+                    7: s('I30202', 'ครูนูรมีลาฮ์', '116'),
+                    8: s('ศาสนา', 'แยกเรียน', '-'),
+                    9: null
+                },
+                2: {
+                    1: s('ค32202', 'ครูอันวาร์', '433'),
+                    2: s('ค32202', 'ครูอันวาร์', '433'),
+                    3: s('อ32102', 'ครูดาโอะ', '425'),
+                    4: s('ม30202', 'ครูเจ๊ะรูฮาณี', '424'),
+                    6: s('ศ32102', 'ครูอาปีซะ', 'ชค2'),
+                    7: s('ส32103', 'ครูอะมานี', '333'),
+                    8: s('ท32102', 'ครูซุลกิฟลี', '335'),
+                    9: null
+                },
+                3: {
+                    1: s('ว32102', 'ครูอานีซะห์', '125'),
+                    2: s('ว32102', 'ครูอานีซะห์', '125'),
+                    3: s('ค32102', 'ครูฟาร์ฮานา', '432'),
+                    4: s('ค32102', 'ครูฟาร์ฮานา', '432'),
+                    6: s('ว32242', 'ครูวิไลลักษ', '124'),
+                    7: s('นศท./ซ่อมเสริม', '-', '-'),
+                    8: s('ว32222', 'ครูอับดุลเลาะ', '123'),
+                    9: s('ว32202', 'ครูก้องเกียร', '122')
+                },
+                4: {
+                    1: s('ว32222', 'ครูอับดุลเลาะ', '123'),
+                    2: s('ว32222', 'ครูอับดุลเลาะ', '123'),
+                    3: s('อ32102', 'ครูดาโอะ', '425'),
+                    4: s('ม30202', 'ครูเจ๊ะรูฮาณี', '424'),
+                    6: s('แนะแนว5', 'ครูรุสวานี', '231'),
+                    7: s('ท32102', 'ครูซุลกิฟลี', '335'),
+                    8: s('ส32103', 'ครูอะมานี', '333'),
+                    9: null
+                },
+                5: {
+                    1: s('ส30244', 'ครูวัชรเดช', '114'),
+                    2: s('ง32102', 'ครูซากีน๊ะ', '115'),
+                    3: s('ว32202', 'ครูก้องเกียร', '122'),
+                    4: s('ว32202', 'ครูก้องเกียร', '122'),
+                    6: s('จริยธรรม', '-', '-'),
+                    7: s('กิจกรรมชุมนุม', '-', '-'),
+                    8: s('พ32102', 'ครูอารีย์', '232'),
+                    9: null
+                }
+            },
+            '5/2': {
+                1: {
+                    1: s('โฮมรูม', 'ครูที่ปรึกษา', 'ประจำห้อง'),
+                    2: s('ศ32102', 'ครูอาปีซะ', 'ชค2'),
+                    3: s('ส30244', 'ครูวัชรเดช', '114'),
+                    4: s('ว32222', 'ครูอับดุลเลาะ', '123'),
+                    6: s('ว32202', 'ครูก้องเกียร', '127'),
+                    7: s('ว32242', 'ครูวิไลลักษ', '123'),
+                    8: s('ศาสนา', 'แยกเรียน', '-'),
+                    9: null
+                },
+                2: {
+                    1: s('ค32102', 'ครูฟาร์ฮานา', '432'),
+                    2: s('ค32102', 'ครูฟาร์ฮานา', '432'),
+                    3: s('ว32242', 'ครูวิไลลักษ', '125'),
+                    4: s('ว32242', 'ครูวิไลลักษ', '125'),
+                    6: s('ว32202', 'ครูก้องเกียร', '125'),
+                    7: s('ว32202', 'ครูก้องเกียร', '125'),
+                    8: s('อ32102', 'ครูดาโอะ', '425'),
+                    9: null
+                },
+                3: {
+                    1: s('ส32103', 'ครูศิริรัตน์', '336'),
+                    2: s('ท32102', 'ครูซุลกิฟลี', '335'),
+                    3: s('ว32222', 'ครูอับดุลเลาะ', '123'),
+                    4: s('ว32222', 'ครูอับดุลเลาะ', '123'),
+                    6: s('แนะแนว5', 'ครูรุสวานี', '231'),
+                    7: s('นศท./ซ่อมเสริม', '-', '-'),
+                    8: s('ม30202', 'ครูเจ๊ะรูฮาณี', '424'),
+                    9: s('ว32102', 'ครูอานีซะห์', '125')
+                },
+                4: {
+                    1: s('ว32102', 'ครูอานีซะห์', '115'),
+                    2: s('ว32102', 'ครูอานีซะห์', '115'),
+                    3: s('ง32102', 'ครูซากีน๊ะ', '115'),
+                    4: s('อ32202', 'ครูนกีบะห์', '423'),
+                    6: s('ม30202', 'ครูเจ๊ะรูฮาณี', '424'),
+                    7: s('ค32202', 'ครูอันวาร์', '433'),
+                    8: s('ค32202', 'ครูอันวาร์', '433'),
+                    9: null
+                },
+                5: {
+                    1: s('ท32102', 'ครูซุลกิฟลี', '335'),
+                    2: s('ส32103', 'ครูศิริรัตน์', '336'),
+                    3: s('พ32102', 'ครูอารีย์', '232'),
+                    4: s('อ32102', 'ครูดาโอะ', '425'),
+                    6: s('จริยธรรม', '-', '-'),
+                    7: s('กิจกรรมชุมนุม', '-', '-'),
+                    8: s('I30202', 'ครูนูรมีลาฮ์', '115'),
+                    9: null
+                }
+            },
+            '5/3': {
+                1: {
+                    1: s('โฮมรูม', 'ครูที่ปรึกษา', 'ประจำห้อง'),
+                    2: s('ส30244', 'ครูวัชรเดช', '114'),
+                    3: s('ง32102', 'ครูนูรมีลาฮ์', '115'),
+                    4: s('ว32242', 'ครูวิไลลักษ', '124'),
+                    6: s('ศ32102', 'ครูอาปีซะ', 'ชค2'),
+                    7: s('ส32103', 'ครูศิริรัตน์', '336'),
+                    8: s('ท32102', 'ครูซุลกิฟลี', '335'),
+                    9: null
+                },
+                2: {
+                    1: s('ว32102', 'ครูอานีซะห์', '115'),
+                    2: s('ว32102', 'ครูอานีซะห์', '115'),
+                    3: s('พ32102', 'ครูอารีย์', '232'),
+                    4: s('แนะแนว5', 'ครูรุสวานี', '231'),
+                    6: s('ค32102', 'ครูนิอานิช', '435'),
+                    7: s('ค32102', 'ครูนิอานิช', '435'),
+                    8: s('ศาสนา', 'แยกเรียน', '-'),
+                    9: null
+                },
+                3: {
+                    1: s('ค32202', 'ครูอันวาร์', '432'),
+                    2: s('ค32202', 'ครูอันวาร์', '432'),
+                    3: s('ม30202', 'ครูเจ๊ะรูฮาณี', '424'),
+                    4: s('อ32102', 'ครูดาโอะ', '425'),
+                    6: s('ว32202', 'ครูก้องเกียร', '128'),
+                    7: s('นศท./ซ่อมเสริม', '-', '-'),
+                    8: s('ว32102', 'ครูอานีซะห์', '125'),
+                    9: s('I30202', 'ครูนูรมีลาฮ์', '116')
+                },
+                4: {
+                    1: s('ว32242', 'ครูวิไลลักษ', '124'),
+                    2: s('ว32242', 'ครูวิไลลักษ', '124'),
+                    3: s('ว32202', 'ครูก้องเกียร', '128'),
+                    4: s('ว32202', 'ครูก้องเกียร', '128'),
+                    6: s('อ32102', 'ครูดาโอะ', '425'),
+                    7: s('ม30202', 'ครูเจ๊ะรูฮาณี', '424'),
+                    8: s('ว33222', 'ครูอับดุลเลาะ', '125'),
+                    9: null
+                },
+                5: {
+                    1: s('ว32222', 'ครูอับดุลเลาะ', '125'),
+                    2: s('ว32222', 'ครูอับดุลเลาะ', '125'),
+                    3: s('ท32102', 'ครูซุลกิฟลี', '335'),
+                    4: s('ส32103', 'ครูศิริรัตน์', '336'),
+                    6: s('จริยธรรม', '-', '-'),
+                    7: s('กิจกรรมชุมนุม', '-', '-'),
+                    8: s('อ32202', 'ครูนกีบะห์', '423'),
+                    9: null
+                }
+            },
+            '5/4': {
+                1: {
+                    1: s('โฮมรูม', 'ครูที่ปรึกษา', 'ประจำห้อง'),
+                    2: s('ว32224', 'ครูอานีซะห์', '125'),
+                    3: s('ว32224', 'ครูอานีซะห์', '125'),
+                    4: s('ง32102', 'ครูสายบัว', '116'),
+                    6: s('อ32102', 'ครูดาโอะ', '425'),
+                    7: s('ค32102', 'ครูนิอานิช', '434'),
+                    8: s('ค32102', 'ครูนิอานิช', '434'),
+                    9: null
+                },
+                2: {
+                    1: s('อ32204', 'ครูนกีบะห์', '423'),
+                    2: s('จ30202', 'ครูมูฮำมัดย', '424'),
+                    3: s('ว32202', 'ครูก้องเกียร', '122'),
+                    4: s('ว32202', 'ครูก้องเกียร', '122'),
+                    6: s('ท32102', 'ครูซุลกิฟลี', '335'),
+                    7: s('ส32103', 'ครูศิริรัตน์', '336'),
+                    8: s('ศาสนา', 'แยกเรียน', '-'),
+                    9: null
+                },
+                3: {
+                    1: s('ท32102', 'ครูซุลกิฟลี', '335'),
+                    2: s('ส32103', 'ครูศิริรัตน์', '336'),
+                    3: s('ว32244', 'ครูวิไลลักษ', '127'),
+                    4: s('ว32244', 'ครูวิไลลักษ', '127'),
+                    6: s('ง32204', 'ครูอะดะนัน', 'ศ พ'),
+                    7: s('นศท./ซ่อมเสริม', '-', '-'),
+                    8: s('ว31204', 'ครูก้องเกียร', '122'),
+                    9: null
+                },
+                4: {
+                    1: s('จ30202', 'ครูมูฮำมัดย', '425'),
+                    2: s('อ32102', 'ครูดาโอะ', '425'),
+                    3: s('พ32102', 'ครูอารีย์', '232'),
+                    4: s('แนะแนว5', 'ครูรุสวานี', '231'),
+                    6: s('I30202', 'ครูนูรมีลาฮ์', '114'),
+                    7: s('ว32102', 'ครูอานีซะห์', '125'),
+                    8: s('ศ32102', 'ครูอาปีซะ', 'ชค2'),
+                    9: null
+                },
+                5: {
+                    1: s('ค32202', 'ครูนัสรีน', '433'),
+                    2: s('ค32202', 'ครูนัสรีน', '433'),
+                    3: s('ว32102', 'ครูอานีซะห์', '125'),
+                    4: s('ว32102', 'ครูอานีซะห์', '125'),
+                    6: s('จริยธรรม', '-', '-'),
+                    7: s('กิจกรรมชุมนุม', '-', '-'),
+                    8: s('ส30244', 'ครูวัชรเดช', '114'),
+                    9: null
+                }
+            },
+            '5/5': {
+                1: {
+                    1: s('โฮมรูม', 'ครูที่ปรึกษา', 'ประจำห้อง'),
+                    2: s('ว32202', 'ครูก้องเกียร', '128'),
+                    3: s('ง32102', 'ครูซากีน๊ะ', '116'),
+                    4: s('อ32102', 'ครูดาโอะ', '425'),
+                    6: s('ส32103', 'ครูโนรมา', '333'),
+                    7: s('ท32102', 'ครูซุลกิฟลี', '335'),
+                    8: s('ว32242', 'ครูวิไลลักษ', '124'),
+                    9: s('ว32102', 'ครูอานีซ๊ะ', '127')
+                },
+                2: {
+                    1: s('ท32102', 'ครูซุลกิฟลี', '335'),
+                    2: s('ส32103', 'ครูโนรมา', '333'),
+                    3: s('ว32222', 'ครูอับดุลเลาะ', '123'),
+                    4: s('ว32222', 'ครูอับดุลเลาะ', '123'),
+                    6: s('อ32102', 'ครูดาโอะ', '425'),
+                    7: s('ค32204', 'ครูอันวาร์', '433'),
+                    8: s('ว30257', 'ครูมลธิชา', '221'),
+                    9: s('ว30257', 'ครูมลธิชา', '221')
+                },
+                3: {
+                    1: s('I30202', 'ครูนูรมีลาฮ์', '115'),
+                    2: s('ส30244', 'ครูวัชรเดช', '114'),
+                    3: s('ว32202', 'ครูก้องเกียร', '122'),
+                    4: s('ว32202', 'ครูก้องเกียร', '122'),
+                    6: s('ศ32102', 'ครูอาปีซะ', 'ชค2'),
+                    7: s('นศท./ซ่อมเสริม', '-', '-'),
+                    8: s('อ32206', 'ครูนพนริน', '422'),
+                    9: s('ว32222', 'ครูอับดุลเลาะ', '123')
+                },
+                4: {
+                    1: s('แนะแนว5', 'ครูรุสวานี', '231'),
+                    2: s('พ32102', 'ครูอารีย์', '232'),
+                    3: s('ค32102', 'ครูมาลีกี', '434'),
+                    4: s('ค32102', 'ครูมาลีกี', '434'),
+                    6: s('ว32102', 'ครูอานีซ๊ะ', '122'),
+                    7: s('ว32102', 'ครูอานีซ๊ะ', '122'),
+                    8: s('ศาสนา', 'แยกเรียน', '-'),
+                    9: null
+                },
+                5: {
+                    1: s('ว32242', 'ครูวิไลลักษ', '124'),
+                    2: s('ว32242', 'ครูวิไลลักษ', '124'),
+                    3: s('ค32204', 'ครูอันวาร์', '433'),
+                    4: s('ค32204', 'ครูอันวาร์', '433'),
+                    6: s('จริยธรรม', '-', '-'),
+                    7: s('กิจกรรมชุมนุม', '-', '-'),
+                    8: s('อ32206', 'ครูนพนริน', '422'),
+                    9: null
+                }
+            },
+            '5/6': {
+                1: {
+                    1: s('โฮมรูม', 'ครูที่ปรึกษา', 'ประจำห้อง'),
+                    2: s('จ30203', 'ครูมูฮำมัดย', '424'),
+                    3: s('ค32102', 'ครูนิอานิช', '435'),
+                    4: s('ค32102', 'ครูนิอานิช', '435'),
+                    6: s('ส30244', 'ครูวัชรเดช', '114'),
+                    7: s('ว32102', 'ครูอุมมูกัลโ', '125'),
+                    8: s('ม30204', 'ครูเจ๊ะรูฮาณี', '424'),
+                    9: null
+                },
+                2: {
+                    1: s('I30202', 'ครูนูรมีลาฮ์', '116'),
+                    2: s('ศ32102', 'ครูอาปีซะ', 'ชค2'),
+                    3: s('ส30204', 'ครูซาบารียะ', '336'),
+                    4: s('ท32102', 'ครูซุลกิฟลี', '335'),
+                    6: s('จ30203', 'ครูมูฮำมัดย', '422'),
+                    7: s('อ32102', 'ครูดาโอะ', '425'),
+                    8: s('ม30204', 'ครูเจ๊ะรูฮาณี', '424'),
+                    9: null
+                },
+                3: {
+                    1: s('แนะแนว5', 'ครูรุสวานี', '231'),
+                    2: s('พ32102', 'ครูอารีย์', '232'),
+                    3: s('ท30208', 'ครูซุลกิฟลี', '335'),
+                    4: s('ส30204', 'ครูซาบารียะ', '336'),
+                    6: s('ง32102', 'ครูซากีน๊ะ', '115'),
+                    7: s('นศท./ซ่อมเสริม', '-', '-'),
+                    8: s('อ32102', 'ครูดาโอะ', '425'),
+                    9: null
+                },
+                4: {
+                    1: s('ว32102', 'ครูอุมมูกัลโ', '125'),
+                    2: s('ว32102', 'ครูอุมมูกัลโ', '125'),
+                    3: s('ส32103', 'ครูโนรมา', '333'),
+                    4: s('ท30208', 'ครูซุลกิฟลี', '335'),
+                    6: s('ศ30202', 'ครูนัฏฐกาน', '222'),
+                    7: s('ศ30202', 'ครูนัฏฐกาน', '222'),
+                    8: s('ศาสนา', 'แยกเรียน', '-'),
+                    9: null
+                },
+                5: {
+                    1: s('ง30214', 'ครูสายบัว', '116'),
+                    2: s('ง30214', 'ครูสายบัว', '116'),
+                    3: s('ส32103', 'ครูโนรมา', '333'),
+                    4: s('ท32102', 'ครูซุลกิฟลี', '335'),
+                    6: s('จริยธรรม', '-', '-'),
+                    7: s('กิจกรรมชุมนุม', '-', '-'),
+                    8: s('ซ่อมเสริม', '-', '-'),
+                    9: null
+                }
+            }
+        };
+
+        function initSchedules() {
+            // Data is already populated directly from real school images
+        }
+
+        // Color utility mapping
+        const TAG_COLORS = {
+            'วิทย์': 'bg-purple-100 text-purple-700 border-purple-200',
+            'คณิต': 'bg-blue-100 text-blue-700 border-blue-200',
+            'อังกฤษ': 'bg-rose-100 text-rose-700 border-rose-200',
+            'ไทย': 'bg-amber-100 text-amber-700 border-amber-200',
+            'สังคม': 'bg-orange-100 text-orange-700 border-orange-200',
+            'พละ': 'bg-teal-100 text-teal-700 border-teal-200',
+            'ศิลปะ': 'bg-fuchsia-100 text-fuchsia-700 border-fuchsia-200',
+            'การงาน': 'bg-lime-100 text-lime-700 border-lime-200',
+            'ภาษา': 'bg-pink-100 text-pink-700 border-pink-200',
+            'IS': 'bg-cyan-100 text-cyan-700 border-cyan-200',
+            'กิจกรรม': 'bg-emerald-100 text-emerald-700 border-emerald-200',
+            'อื่นๆ': 'bg-slate-100 text-slate-700 border-slate-200'
+        };
+
+        // ==========================================
+        // 2. STATE MANAGEMENT
+        // ==========================================
+        let currentView = 'live'; // 'live' or 'table'
+        let selectedTableRoom = '5/1';
+        let appSettings = {
+            pinnedRoom: '',
+            darkMode: false,
+            compactView: false
+        };
+
+        function loadSettings() {
+            try {
+                const saved = localStorage.getItem('m5_schedule_settings');
+                if (saved) {
+                    appSettings = { ...appSettings, ...JSON.parse(saved) };
+                }
+            } catch (e) {
+                console.warn('Could not load settings:', e);
+            }
+            applySettingsUI();
+        }
+
+        function saveSettings() {
+            appSettings.pinnedRoom = document.getElementById('setting-pinned-room').value;
+            appSettings.darkMode = document.getElementById('setting-dark-mode').checked;
+            appSettings.compactView = document.getElementById('setting-compact-view').checked;
+            try {
+                localStorage.setItem('m5_schedule_settings', JSON.stringify(appSettings));
+            } catch (e) {
+                console.warn('Could not save settings:', e);
+            }
+            applySettingsUI();
+            renderApp();
+        }
+
+        function applySettingsUI() {
+            if (appSettings.darkMode) {
+                document.body.classList.add('dark-mode');
+            } else {
+                document.body.classList.remove('dark-mode');
+            }
+            const pinnedEl = document.getElementById('setting-pinned-room');
+            const darkEl = document.getElementById('setting-dark-mode');
+            const compactEl = document.getElementById('setting-compact-view');
+            if (pinnedEl) pinnedEl.value = appSettings.pinnedRoom;
+            if (darkEl) darkEl.checked = appSettings.darkMode;
+            if (compactEl) compactEl.checked = appSettings.compactView;
+        }
+
+        function openSettingsModal() {
+            applySettingsUI();
+            document.getElementById('settings-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeSettingsModal() {
+            document.getElementById('settings-modal').classList.add('hidden');
+        }
+
+        function getCurrentTimeInfo() {
+            const now = new Date();
+            const day = now.getDay();
+            const hours = now.getHours();
+            const minutes = now.getMinutes();
+            const seconds = now.getSeconds();
+            const totalMin = hours * 60 + minutes;
+            const fullTimeStr = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            return { now, day, hours, minutes, seconds, totalMin, fullTimeStr };
+        }
+
+        function getCurrentPeriod(day, totalMin) {
+            if (day === 0 || day === 6) {
+                return { status: 'weekend', title: 'วันหยุดสุดสัปดาห์', subtitle: 'เสาร์ - อาทิตย์ ไม่มีการเรียนการสอน', timeRange: 'พักผ่อนให้เต็มที่!' };
+            }
+            if (totalMin < 510) { // Before 08:30
+                return { status: 'before', title: 'ยังไม่ถึงเวลาเรียน', subtitle: 'กิจกรรมหน้าเสาธง / โฮมรูม', timeRange: 'เริ่มคาบแรก 08:30 น.', nextStart: 510 };
+            }
+            if (totalMin >= 995) { // After 16:35
+                return { status: 'after', title: 'เลิกเรียนแล้ว', subtitle: '', timeRange: '' };
+            }
+
+            for (let p of PERIODS) {
+                if (totalMin >= p.startMin && totalMin < p.endMin) {
+                    return {
+                        status: p.isBreak ? 'break' : 'studying',
+                        period: p,
+                        title: p.isBreak ? `ช่วง${p.breakLabel}` : `กำลังเรียน ${p.name}`,
+                        subtitle: `วัน${DAYS_TH[day]} • กำลังดำเนินอยู่`,
+                        timeRange: `เวลา ${p.start} น. - ${p.end} น.`,
+                        endMin: p.endMin
+                    };
+                }
+            }
+            return { status: 'unknown', title: 'ช่วงเปลี่ยนคาบ', subtitle: 'กำลังเปลี่ยนคาบเรียน', timeRange: '' };
+        }
+
+        function formatCountdown(targetMin, currentTotalMin, currentSec) {
+            const diffSeconds = (targetMin - currentTotalMin) * 60 - currentSec;
+            if (diffSeconds <= 0) return '00:00';
+            const m = Math.floor(diffSeconds / 60);
+            const s = diffSeconds % 60;
+            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        // ==========================================
+        // 4. RENDERING FUNCTIONS
+        // ==========================================
+        function updateHeaderAndBanner() {
+            const t = getCurrentTimeInfo();
+            const pInfo = getCurrentPeriod(t.day, t.totalMin);
+
+            // Header Clock
+            document.getElementById('header-clock').textContent = t.fullTimeStr;
+            document.getElementById('header-day').textContent = `วัน${DAYS_TH[t.day]}`;
+
+            // Banner
+            document.getElementById('status-subtitle').textContent = pInfo.subtitle;
+            document.getElementById('current-period-title').textContent = pInfo.title;
+            document.getElementById('current-period-time').textContent = pInfo.timeRange;
+
+            const countdownLabel = document.getElementById('countdown-label');
+            const countdownTimer = document.getElementById('countdown-timer');
+
+            if (pInfo.status === 'studying' || pInfo.status === 'break') {
+                countdownLabel.textContent = pInfo.status === 'break' ? 'หมดเวลาพักใน' : 'เหลือเวลาในคาบ';
+                countdownTimer.textContent = formatCountdown(pInfo.endMin, t.totalMin, t.seconds);
+            } else if (pInfo.status === 'before') {
+                countdownLabel.textContent = 'เริ่มคาบแรกใน';
+                countdownTimer.textContent = formatCountdown(pInfo.nextStart, t.totalMin, t.seconds);
+            } else {
+                countdownLabel.textContent = 'สถานะ';
+                countdownTimer.textContent = 'OFF';
+            }
+
+            return { t, pInfo };
+        }
+
+        function renderLiveView(t, pInfo) {
+            const container = document.getElementById('view-live');
+            container.innerHTML = '';
+
+            // Sort rooms so pinned room appears first
+            const sortedRooms = [...ROOMS].sort((a, b) => {
+                if (a.id === appSettings.pinnedRoom) return -1;
+                if (b.id === appSettings.pinnedRoom) return 1;
+                return 0;
+            });
+
+            sortedRooms.forEach(room => {
+                let currentSubj = null;
+                let nextSubj = null;
+                const isPinned = room.id === appSettings.pinnedRoom;
+
+                if (pInfo.status === 'studying') {
+                    currentSubj = SCHEDULES[room.id][t.day][pInfo.period.id];
+                    // Find next period skipping breaks
+                    if (pInfo.period.id === 4) {
+                        nextSubj = SCHEDULES[room.id][t.day][6];
+                    } else if (pInfo.period.id < 9) {
+                        nextSubj = SCHEDULES[room.id][t.day][pInfo.period.id + 1];
+                    }
+                } else if (pInfo.status === 'break') {
+                    nextSubj = SCHEDULES[room.id][t.day][6]; // Period 6 after lunch/religion
+                } else if (pInfo.status === 'before') {
+                    nextSubj = SCHEDULES[room.id][t.day][1];
+                }
+
+                const card = document.createElement('div');
+                const paddingClass = appSettings.compactView ? 'p-3.5' : 'p-5';
+                const pinBorder = isPinned ? 'ring-2 ring-blue-500 border-blue-300' : '';
+                card.className = `glass-card rounded-2xl ${paddingClass} shadow-sm hover:shadow-md transition-all flex flex-col justify-between ${pinBorder}`;
+
+                // Card Header
+                let headerHtml = `
+                    <div class="flex items-start justify-between ${appSettings.compactView ? 'mb-2' : 'mb-4'}">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 class="${appSettings.compactView ? 'text-lg' : 'text-xl'} font-bold text-slate-900">${room.name}</h3>
+                                ${isPinned ? '<span class="inline-flex items-center gap-1 text-[10px] font-semibold bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full"><i data-lucide="pin" class="w-3 h-3"></i>ปักหมุด</span>' : ''}
+                            </div>
+                        </div>
+                        <button onclick="openRoomTable('${room.id}')" class="text-slate-400 hover:text-red-600 p-1.5 rounded-lg hover:bg-red-50 transition-colors" title="ดูตารางเรียนทั้งสัปดาห์">
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `;
+
+                // Card Body
+                let bodyHtml = '';
+                if (pInfo.status === 'studying' && currentSubj) {
+                    const tagStyle = TAG_COLORS[currentSubj.tag] || TAG_COLORS['อื่นๆ'];
+                    bodyHtml = `
+                        <div class="bg-slate-50 rounded-xl p-4 border border-slate-100 mb-4">
+                            <div class="flex justify-between items-start gap-2 mb-2">
+                                <span class="text-xs font-semibold px-2 py-0.5 rounded-md border ${tagStyle}">${currentSubj.tag}</span>
+                                <span class="text-xs text-slate-400 font-mono">${pInfo.period.name}</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-2">${currentSubj.name}</h4>
+                            <div class="space-y-1.5 text-sm text-slate-600">
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="user" class="w-4 h-4 text-slate-400"></i>
+                                    <span>${currentSubj.teacher}</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="map-pin" class="w-4 h-4 text-red-500"></i>
+                                    <span class="font-medium text-blue-700">${currentSubj.room === '-' ? 'ไม่ระบุห้อง' : currentSubj.room}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else if (pInfo.status === 'studying' && !currentSubj) {
+                    bodyHtml = `
+                        <div class="bg-emerald-50/70 rounded-xl p-5 border border-emerald-100 mb-4 text-center">
+                            <i data-lucide="sparkles" class="w-8 h-8 text-emerald-500 mx-auto mb-2"></i>
+                            <h4 class="font-semibold text-emerald-800">คาบว่าง / เลิกเรียนแล้ว</h4>
+                            <p class="text-xs text-emerald-600 mt-1">ไม่มีวิชาเรียนใน${pInfo.period.name}</p>
+                        </div>
+                    `;
+                } else if (pInfo.status === 'break') {
+                    const isLunch = pInfo.period.id === 5;
+                    bodyHtml = `
+                        <div class="bg-amber-50/70 rounded-xl p-5 border border-amber-100 mb-4 text-center">
+                            <i data-lucide="${isLunch ? 'utensils' : 'book-open'}" class="w-8 h-8 text-amber-500 mx-auto mb-2"></i>
+                            <h4 class="font-semibold text-amber-800">${isLunch ? 'พักเที่ยง' : 'กิจกรรมศาสนกิจ'}</h4>
+                            <p class="text-xs text-amber-600 mt-1">${pInfo.period.start} - ${pInfo.period.end} น.</p>
+                        </div>
+                    `;
+                } else if (pInfo.status === 'weekend') {
+                    bodyHtml = `
+                        <div class="bg-emerald-50/70 rounded-xl p-5 border border-emerald-100 mb-4 text-center">
+                            <i data-lucide="coffee" class="w-8 h-8 text-emerald-500 mx-auto mb-2"></i>
+                            <h4 class="font-semibold text-emerald-800">วันหยุดสุดสัปดาห์</h4>
+                            <p class="text-xs text-emerald-600 mt-1">ไม่มีการเรียนการสอน</p>
+                        </div>
+                    `;
+                } else if (pInfo.status === 'before') {
+                    bodyHtml = `
+                        <div class="bg-blue-50/70 rounded-xl p-5 border border-blue-100 mb-4 text-center">
+                            <i data-lucide="sun" class="w-8 h-8 text-blue-500 mx-auto mb-2"></i>
+                            <h4 class="font-semibold text-blue-800">ยังไม่ถึงเวลาเรียน</h4>
+                            <p class="text-xs text-blue-600 mt-1">เตรียมตัวเข้าเรียนคาบแรก 08:30 น.</p>
+                        </div>
+                    `;
+                } else {
+                    bodyHtml = `
+                        <div class="bg-slate-50 rounded-xl p-5 border border-slate-100 mb-4 text-center">
+                            <i data-lucide="moon" class="w-8 h-8 text-slate-400 mx-auto mb-2"></i>
+                            <h4 class="font-semibold text-slate-700">เลิกเรียนแล้ว</h4>
+                        </div>
+                    `;
+                }
+
+                // Card Footer (Next Period)
+                let footerHtml = '';
+                if (nextSubj) {
+                    const roomText = nextSubj.room === '-' ? 'ไม่ระบุห้อง' : nextSubj.room;
+                    const teacherText = nextSubj.teacher && nextSubj.teacher !== '-' ? ` • ${nextSubj.teacher}` : '';
+                    footerHtml = `
+                        <div class="flex flex-col gap-0.5 text-xs pt-3 border-t border-slate-100">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-slate-400 font-medium shrink-0">คาบถัดไป:</span>
+                                <span class="text-slate-700 font-medium truncate text-right">${nextSubj.name} (${roomText})</span>
+                            </div>
+                            ${teacherText ? `<div class="text-right text-[11px] text-slate-500 truncate">${nextSubj.teacher}</div>` : ''}
+                        </div>
+                    `;
+                } else if (pInfo.status === 'studying' && (pInfo.period.id === 9 || pInfo.period.id === 8)) {
+                    footerHtml = `
+                        <div class="flex items-center justify-between text-xs pt-3 border-t border-slate-100">
+                            <span class="text-slate-400 font-medium">คาบถัดไป:</span>
+                            <span class="text-emerald-600 font-medium">เลิกเรียน</span>
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = headerHtml + bodyHtml + footerHtml;
+                container.appendChild(card);
+            });
+
+            if (container.children.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full text-center py-12 text-slate-400">
+                        <i data-lucide="search-x" class="w-12 h-12 mx-auto mb-2 opacity-50"></i>
+                        <p>ไม่พบข้อมูลห้องหรือวิชาที่ค้นหา</p>
+                    </div>
+                `;
+            }
+
+            lucide.createIcons();
+        }
+
+        function renderTableView(t, pInfo) {
+            // Room selector buttons
+            const btnContainer = document.getElementById('room-selector-buttons');
+            btnContainer.innerHTML = '';
+            ROOMS.forEach(room => {
+                const btn = document.createElement('button');
+                const isSelected = room.id === selectedTableRoom;
+                btn.className = `px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${isSelected ? 'bg-gradient-to-r from-blue-700 to-red-600 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`;
+                btn.textContent = room.name;
+                btn.onclick = () => {
+                    selectedTableRoom = room.id;
+                    renderTableView(t, pInfo);
+                };
+                btnContainer.appendChild(btn);
+            });
+
+            // Table Header (Periods)
+            const theadTr = document.querySelector('#view-table thead tr');
+            theadTr.innerHTML = `<th class="p-3.5 font-semibold w-24 border-r border-slate-200 bg-slate-100/50">วัน / คาบ</th>`;
+            PERIODS.forEach(p => {
+                if (p.isBreak) {
+                    theadTr.innerHTML += `<th class="p-3 text-center bg-amber-50/50 text-amber-700 font-medium w-28 border-r border-slate-200">${p.breakLabel}<br><span class="text-[10px] font-normal whitespace-nowrap">${p.start}-${p.end}</span></th>`;
+                } else {
+                    const isCurrentP = pInfo.status === 'studying' && pInfo.period.id === p.id;
+                    theadTr.innerHTML += `<th class="p-3 text-center w-28 border-r border-slate-200 ${isCurrentP ? 'bg-red-50 text-red-700 border-b-2 border-b-red-500' : ''}">${p.name}<br><span class="text-[10px] font-normal opacity-75 whitespace-nowrap">${p.start}-${p.end}</span></th>`;
+                }
+            });
+
+            // Table Body (Days 1-5)
+            const tbody = document.getElementById('full-schedule-body');
+            tbody.innerHTML = '';
+
+            for (let day = 1; day <= 5; day++) {
+                const isToday = t.day === day;
+                const tr = document.createElement('tr');
+                tr.className = isToday ? 'bg-blue-50/20' : 'hover:bg-slate-50/50';
+
+                // Day column
+                tr.innerHTML = `<td class="p-3 font-semibold border-r border-slate-200 ${isToday ? 'text-blue-700 bg-blue-50/50' : 'text-slate-700 bg-slate-50/30'}">วัน${DAYS_TH[day]}</td>`;
+
+                PERIODS.forEach(p => {
+                    if (p.isBreak) {
+                        if (day === 1) {
+                            tr.innerHTML += `<td rowspan="5" class="p-3 text-center align-middle bg-amber-50/30 border-r border-slate-200 text-amber-700/80 font-medium text-sm">${p.breakLabel}</td>`;
+                        }
+                        return;
+                    }
+
+                    const subj = SCHEDULES[selectedTableRoom][day][p.id];
+                    const isCurrentCell = isToday && pInfo.status === 'studying' && pInfo.period.id === p.id;
+                    
+                    if (!subj) {
+                        tr.innerHTML += `<td class="p-2.5 border-r border-slate-200 align-middle text-center text-slate-300 text-xs ${isCurrentCell ? 'bg-red-50/80 ring-2 ring-inset ring-red-500' : ''}">-</td>`;
+                    } else {
+                        tr.innerHTML += `
+                            <td class="p-2.5 border-r border-slate-200 align-top ${isCurrentCell ? 'bg-red-50/80 ring-2 ring-inset ring-red-500' : ''}">
+                                <div class="font-semibold text-slate-900 text-xs sm:text-sm">${subj.name}</div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">${subj.teacher}</div>
+                                <div class="text-[11px] font-medium text-blue-700 mt-0.5">${subj.room}</div>
+                            </td>
+                        `;
+                    }
+                });
+
+                tbody.appendChild(tr);
+            }
+        }
+
+        function renderApp() {
+            const { t, pInfo } = updateHeaderAndBanner();
+            if (currentView === 'live') {
+                renderLiveView(t, pInfo);
+            } else {
+                renderTableView(t, pInfo);
+            }
+        }
+
+        // ==========================================
+        // 5. INTERACTIONS & CONTROLS
+        // ==========================================
+        function switchView(view) {
+            currentView = view;
+            const liveDiv = document.getElementById('view-live');
+            const tableDiv = document.getElementById('view-table');
+            const tabLive = document.getElementById('tab-live');
+            const tabTable = document.getElementById('tab-table');
+
+            if (view === 'live') {
+                liveDiv.classList.remove('hidden');
+                tableDiv.classList.add('hidden');
+                tabLive.className = 'flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-white text-blue-700 shadow-sm transition-all border-b-2 border-red-500';
+                tabTable.className = 'flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all';
+            } else {
+                liveDiv.classList.add('hidden');
+                tableDiv.classList.remove('hidden');
+                tabTable.className = 'flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-white text-blue-700 shadow-sm transition-all border-b-2 border-red-500';
+                tabLive.className = 'flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-slate-900 transition-all';
+            }
+            renderApp();
+        }
+
+        function openRoomTable(roomId) {
+            selectedTableRoom = roomId;
+            switchView('table');
+        }
+
+        // ==========================================
+        // 6. INITIALIZATION
+        // ==========================================
+        window.onload = function() {
+            initSchedules();
+            loadSettings();
+            lucide.createIcons();
+            renderApp();
+
+            // Update clock and status every second
+            setInterval(() => {
+                updateHeaderAndBanner();
+                // Re-render cards only when minute changes to keep DOM fast
+                if (new Date().getSeconds() === 0) {
+                    renderApp();
+                }
+            }, 1000);
+        };
+    </script>
+</body>
+</html>
